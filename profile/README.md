@@ -1,0 +1,80 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/molcajete-dev/.github/main/profile/assets/molcajete-mark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/molcajete-dev/.github/main/profile/assets/molcajete-mark-light.svg">
+    <img src="https://raw.githubusercontent.com/molcajete-dev/.github/main/profile/assets/molcajete-mark-light.svg" alt="molcajete logo" width="120">
+  </picture>
+</p>
+
+<h1 align="center">molcajete</h1>
+
+<p align="center">
+  Clientless remote desktop gateway in Rust (Apache Guacamole rewrite) with a GPU-accelerated WebGL2/WebAssembly browser client.
+</p>
+
+<p align="center">
+  <a href="https://molcajete.pages.dev">Website</a> ·
+  <a href="https://github.com/molcajete-dev/molcajete/blob/main/docs/README.md">Documentation</a> ·
+  <a href="https://github.com/molcajete-dev/molcajete/releases">Releases</a>
+</p>
+
+**molcajete** (the stone mortar guacamole is made in) is a Rust implementation of [Apache Guacamole](https://guacamole.apache.org/) for RDP, VNC, and SSH, paired with a dedicated Web Worker and `OffscreenCanvas` WebGL2/WebCodecs browser client compiled to WebAssembly, plus an out-of-process protocol plugin interface (`apiVersion: 1`) for additional streaming protocols.
+
+## Repositories
+
+| Repository | Description | License |
+| --- | --- | --- |
+| [`molcajete`](https://github.com/molcajete-dev/molcajete) | Core Rust workspace: `molcajete-protocol`, `molcajete-client` (Wasm/WebGL2 renderer), `molcajete-gateway` (tunnel, React/Astryx UI, auth, database, recordings, audit log), and `molcajeted` (RDP, VNC, and SSH daemon with hardware video encoding and EGFX passthrough) | `Apache-2.0` |
+| [`molcajete-sunshine`](https://github.com/molcajete-dev/molcajete-sunshine) | Out-of-process external protocol plugin (`apiVersion: 1`) adding Sunshine / Apollo / Moonlight streaming over WebRTC (single-port UDP mux) with WebSocket + WebCodecs fallback | `GPL-3.0-or-later` |
+| [`homebrew-tap`](https://github.com/molcajete-dev/homebrew-tap) | Homebrew tap for native macOS builds (Apple Silicon VideoToolbox hardware encoding) | — |
+| [`scoop-bucket`](https://github.com/molcajete-dev/scoop-bucket) | Scoop bucket for native Windows x64 builds (NVENC, QSV, AMF hardware encoding) | — |
+
+## Highlights
+
+- **Off-main-thread WebGL2 client**: WebSocket tunnel, instruction parsing, image/video decoding, and WebGL2 rendering execute in a dedicated Web Worker backed by `OffscreenCanvas`, using 3–6× less main-thread CPU time than the reference client.
+- **Hardware video & EGFX passthrough**: `molcajeted` encodes busy regions or full-screen sessions to AV1, H.265, or H.264 (`VideoToolbox`, NVENC, QSV, VA-API, AMF, or software) for WebCodecs decoding, and passes MS-RDPEGFX H.264 (`AVC420` / `AVC444`) straight through to WebGL2 shaders.
+- **Guacamole interoperability**: Every boundary speaks the Guacamole protocol, so `molcajete-gateway` can route connections to `molcajeted` and stock `guacd` (such as Telnet or Kubernetes) side by side, with automatic fallback from `molcajete-binary-v1` and `zimage` transport extensions.
+- **Isolated external protocol plugins**: Out-of-process plugins such as `molcajete-sunshine` run over HTTP, WebSocket, and WebRTC while inheriting gateway authentication, RBAC, AES-256-GCM secret encryption, audit logging, and one-time ticket links.
+- **Production-ready gateway**: PostgreSQL, MySQL, and SQLite; OIDC, LDAP/AD, and authenticating reverse proxies; TOTP and WebAuthn passkeys; session resume across reloads; seekable recordings, session sharing/shadowing, Prometheus metrics, and `pprof` profiling.
+
+## Quick start
+
+### Docker Compose (prebuilt multi-arch images)
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/molcajete-dev/molcajete/main/deploy/compose.yml
+docker compose -f compose.yml up -d
+# Check the generated initial admin password, then open http://127.0.0.1:8080
+docker compose -f compose.yml logs gateway | grep password
+```
+
+### Native packages
+
+- **macOS (Apple Silicon, VideoToolbox)**:
+  ```sh
+  brew install molcajete-dev/tap/molcajete
+  brew services start molcajete
+  molcajete-gateway
+  ```
+- **Windows (x64, NVENC / QSV / AMF)**:
+  ```powershell
+  scoop bucket add molcajete https://github.com/molcajete-dev/scoop-bucket
+  scoop install molcajete
+  ```
+
+Prebuilt Linux (`x86_64` / `aarch64`) and Windows archives are also published on [GitHub Releases](https://github.com/molcajete-dev/molcajete/releases).
+
+## Documentation
+
+- [Getting Started](https://github.com/molcajete-dev/molcajete/blob/main/docs/getting-started.md) — local setup, Docker test stacks, and end-user session features
+- [Administration](https://github.com/molcajete-dev/molcajete/blob/main/docs/administration.md) — roles, groups, folders, connections, IronRDP, recordings, sharing, and audit log
+- [Deployment](https://github.com/molcajete-dev/molcajete/blob/main/docs/deployment.md) — Docker, Kubernetes, macOS, Windows, reverse proxies, and secret rotation
+- [API & Embedding](https://github.com/molcajete-dev/molcajete/blob/main/docs/api-and-embedding.md) — API tokens, one-time ticket links, `MolcajeteSession`, and gateway JSON API
+- [External Protocol Plugins](https://github.com/molcajete-dev/molcajete/blob/main/docs/plugins.md) — out-of-process plugin specification (`apiVersion: 1`), manifest schema, and iframe bridge
+- [Architecture](https://github.com/molcajete-dev/molcajete/blob/main/docs/architecture.md) — crate internals, design decisions, benchmarks, and roadmap
+
+## License & notice
+
+Core [`molcajete`](https://github.com/molcajete-dev/molcajete) is licensed under the [Apache License 2.0](https://github.com/molcajete-dev/molcajete/blob/main/LICENSE). Out-of-process protocol plugins carry their own licenses ([`molcajete-sunshine`](https://github.com/molcajete-dev/molcajete-sunshine) is licensed under `GPL-3.0-or-later`).
+
+Apache, Apache Guacamole, and Guacamole are trademarks of The Apache Software Foundation. molcajete is an independent project, not affiliated with or endorsed by The Apache Software Foundation.
