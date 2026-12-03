@@ -24,10 +24,10 @@
 
 | Repository | Description | License |
 | --- | --- | --- |
-| [`molcajete`](https://github.com/molcajete-dev/molcajete) | Core Rust workspace: `molcajete-protocol`, `molcajete-client` (Wasm/WebGL2 renderer), `molcajete-gateway` (tunnel, React/Astryx UI, auth, database, recordings, audit log), and `molcajeted` (RDP, VNC, and SSH daemon with hardware video encoding and EGFX passthrough) | `Apache-2.0` |
-| [`molcajete-sunshine`](https://github.com/molcajete-dev/molcajete-sunshine) | Out-of-process external protocol plugin (`apiVersion: 1`) adding Sunshine / Apollo / Moonlight streaming over WebRTC (single-port UDP mux) with WebSocket + WebCodecs fallback | `GPL-3.0-or-later` |
-| [`homebrew-tap`](https://github.com/molcajete-dev/homebrew-tap) | Homebrew tap for native macOS builds (Apple Silicon VideoToolbox hardware encoding) | — |
-| [`scoop-bucket`](https://github.com/molcajete-dev/scoop-bucket) | Scoop bucket for native Windows x64 builds (NVENC, QSV, AMF hardware encoding) | — |
+| [`molcajete`](https://github.com/molcajete-dev/molcajete) | Core Rust workspace (`protocol`, `client` Wasm/WebGL2, `gateway`, and `molcajeted` daemon for RDP/VNC/SSH) | Apache&nbsp;2.0 |
+| [`molcajete-sunshine`](https://github.com/molcajete-dev/molcajete-sunshine) | Out-of-process Sunshine / Apollo / Moonlight plugin over WebRTC with WebSocket + WebCodecs fallback | GPL&#8209;3.0+ |
+| [`homebrew-tap`](https://github.com/molcajete-dev/homebrew-tap) | Homebrew tap for native macOS builds (Apple Silicon VideoToolbox) | — |
+| [`scoop-bucket`](https://github.com/molcajete-dev/scoop-bucket) | Scoop bucket for native Windows x64 builds (NVENC, QSV, AMF) | — |
 
 ## Highlights
 
@@ -70,7 +70,8 @@ Prebuilt Linux (`x86_64` / `aarch64`) and Windows archives are also published on
 - [Administration](https://github.com/molcajete-dev/molcajete/blob/main/docs/administration.md) — roles, groups, folders, connections, IronRDP, recordings, sharing, and audit log
 - [Deployment](https://github.com/molcajete-dev/molcajete/blob/main/docs/deployment.md) — Docker, Kubernetes, macOS, Windows, reverse proxies, and secret rotation
 - [API & Embedding](https://github.com/molcajete-dev/molcajete/blob/main/docs/api-and-embedding.md) — API tokens, one-time ticket links, `MolcajeteSession`, and gateway JSON API
-- [External Protocol Plugins](https://github.com/molcajete-dev/molcajete/blob/main/docs/plugins.md) — out-of-process plugin specification (`apiVersion: 1`), manifest schema, and iframe bridge
+- [Protocol Extensions](https://github.com/molcajete-dev/molcajete/blob/main/docs/protocol.md) — binary record framing, video framing, `zimage`, and EGFX H.264 passthrough
+- [molcajete-sunshine](https://github.com/molcajete-dev/molcajete-sunshine#readme) — Sunshine / Apollo / Moonlight external protocol plugin setup and options
 - [Architecture](https://github.com/molcajete-dev/molcajete/blob/main/docs/architecture.md) — crate internals, design decisions, benchmarks, and roadmap
 
 ## License & notice
