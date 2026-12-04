@@ -26,8 +26,8 @@
 | --- | --- | --- |
 | [`molcajete`](https://github.com/molcajete-dev/molcajete) | Core Rust workspace (`protocol`, `client` Wasm/WebGL2, `gateway`, and `molcajeted` daemon for RDP/VNC/SSH) | Apache&nbsp;2.0 |
 | [`molcajete-sunshine`](https://github.com/molcajete-dev/molcajete-sunshine) | Out-of-process Sunshine / Apollo / Moonlight plugin over WebRTC with WebSocket + WebCodecs fallback | GPL&#8209;3.0+ |
-| [`homebrew-tap`](https://github.com/molcajete-dev/homebrew-tap) | Homebrew tap for native macOS builds (Apple Silicon VideoToolbox) | — |
-| [`scoop-bucket`](https://github.com/molcajete-dev/scoop-bucket) | Scoop bucket for native Windows x64 builds (NVENC, QSV, AMF) | — |
+| [`homebrew-tap`](https://github.com/molcajete-dev/homebrew-tap) | Homebrew tap for native macOS (Apple Silicon VideoToolbox) and Linux (`x86_64` / `aarch64`) builds of `molcajete` and `molcajete-sunshine` | — |
+| [`scoop-bucket`](https://github.com/molcajete-dev/scoop-bucket) | Scoop bucket for native Windows x64 builds of `molcajete` (NVENC, QSV, AMF) and `molcajete-sunshine` | — |
 
 ## Highlights
 
@@ -71,6 +71,7 @@ Prebuilt Linux (`x86_64` / `aarch64`) and Windows archives are also published on
 - [Deployment](https://github.com/molcajete-dev/molcajete/blob/main/docs/deployment.md) — Docker, Kubernetes, macOS, Windows, reverse proxies, and secret rotation
 - [API & Embedding](https://github.com/molcajete-dev/molcajete/blob/main/docs/api-and-embedding.md) — API tokens, one-time ticket links, `MolcajeteSession`, and gateway JSON API
 - [Protocol Extensions](https://github.com/molcajete-dev/molcajete/blob/main/docs/protocol.md) — binary record framing, video framing, `zimage`, and EGFX H.264 passthrough
+- [External Protocol Plugins](https://github.com/molcajete-dev/molcajete/blob/main/docs/plugins.md) — out-of-process plugin interface (`apiVersion: 1`), manifest schema, and iframe bridge
 - [molcajete-sunshine](https://github.com/molcajete-dev/molcajete-sunshine#readme) — Sunshine / Apollo / Moonlight external protocol plugin setup and options
 - [Architecture](https://github.com/molcajete-dev/molcajete/blob/main/docs/architecture.md) — crate internals, design decisions, benchmarks, and roadmap
 
